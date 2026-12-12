@@ -1,4 +1,4 @@
-//Version 1.0
+//Version 1.1
 const canvas = document.getElementById("game");
 canvas.width = 300;
 canvas.height = 480;
@@ -130,7 +130,7 @@ const currentPiece = {
   drop() {
     //console.clear();
     let counter = 1;
-    while (counter < 17) {
+    while (counter < 17 - this.y - this.height) {
       for (let j = 0; j < this.width; j++) {
         const i = layer.currentPiece.matrix.findLastIndex((e) => e[j] == 1);
         if (layer[this.y + i + counter]?.[this.x + j] == 1) {
@@ -361,6 +361,7 @@ function update() {
 }
 
 document.addEventListener("keydown", (e) => {
+  if (isGameOver) return;
   let dir;
   switch (e.key) {
     case "ArrowUp" || "w" || "":
@@ -372,6 +373,7 @@ document.addEventListener("keydown", (e) => {
       break;
     case "ArrowDown" || "s":
       currentPiece.drop();
+      dir = "down";
       break;
     case "ArrowRight" || "d":
       currentPiece.x = 1;
@@ -381,6 +383,8 @@ document.addEventListener("keydown", (e) => {
       break;
   }
   game(dir);
+  currentPiece.max();
+  currentPiece.min();
 });
 
 document.addEventListener("click", (e) => {
@@ -423,7 +427,9 @@ document.addEventListener("touchend", (e) => {
   const diffY = e.changedTouches[0].clientY - startY;
   if (diffY > 50 && Math.abs(diffY) > Math.abs(diffX) && e.timeStamp - starttime < 300) {
     currentPiece.drop();
-    game();
+    game("down");
+    currentPiece.max();
+    currentPiece.min();
   }
 });
 //On startup
