@@ -105,16 +105,16 @@ h1 {
     outline: solid 0px green !important;
   }
   h1 {
-    margin: 1.8vh;
+    margin: 1.8dvh;
     color: #eecc77;
-    font-size: calc(5.25vh);
+    font-size: calc(5.25dvh);
   }
   #game-container {
-    height: 80vh;
+    height: 80dvh;
   }
   #click-to-start {
-    font-size: 8vh;
-    text-shadow: 0px 0px 0.5vh white;
+    font-size: 8dvh;
+    text-shadow: 0px 0px 0.5dvh white;
   }
   #game {
     width: 74%;
@@ -130,17 +130,17 @@ h1 {
   #game-over p {
     height: 18%;
     margin-top: 0;
-    margin-bottom: 10vh;
-    padding: 4vh;
-    border-width: clamp(0.031rem, -0.018rem + 0.246vh, 0.375rem);
-    font-size: 8vh;
-    text-shadow: 0px 0px 0.5vh rgb(39, 88, 75);
+    margin-bottom: 10dvh;
+    padding: 4dvh;
+    border-width: clamp(0.031rem, -0.018rem + 0.246dvh, 0.375rem);
+    font-size: 8dvh;
+    text-shadow: 0px 0px 0.5dvh rgb(39, 88, 75);
   }
   #restart {
     height: 18%;
     margin-bottom: 0%;
-    padding: 4vh;
-    font-size: 8vh;
+    padding: 4dvh;
+    font-size: 8dvh;
     opacity: 0.8;
   }
 }
@@ -149,16 +149,16 @@ h1 {
     outline: solid 0px purple !important;
   }
   h1 {
-    margin: clamp(0.375rem, 0rem + 1.875vw, 3rem);
+    margin: clamp(0.375rem, 0rem + 1.875dvw, 3rem);
     color: #eecc77;
-    font-size: clamp(1.25rem, 0rem + 6.25vw, 10rem);
+    font-size: clamp(1.25rem, 0rem + 6.25dvw, 10rem);
   }
   #game-container {
-    height: 80vh;
+    height: 80dvh;
   }
   #click-to-start {
-    font-size: 8vh;
-    text-shadow: 0px 0px 0.5vh white;
+    font-size: 8dvh;
+    text-shadow: 0px 0px 0.5dvh white;
   }
   #game {
     width: 74%;
@@ -174,17 +174,17 @@ h1 {
   #game-over p {
     height: 18%;
     margin-top: 0;
-    margin-bottom: 10vh;
-    padding: 4vh;
-    border-width: clamp(0.031rem, -0.018rem + 0.246vh, 0.375rem);
-    font-size: 8vh;
-    text-shadow: 0px 0px 0.5vh rgb(39, 88, 75);
+    margin-bottom: 10dvh;
+    padding: 4dvh;
+    border-width: clamp(0.031rem, -0.018rem + 0.246dvh, 0.375rem);
+    font-size: 8dvh;
+    text-shadow: 0px 0px 0.5dvh rgb(39, 88, 75);
   }
   #restart {
     height: 18%;
-    margin-bottom: 10vh;
-    padding: 4vh;
-    font-size: 8vh;
+    margin-bottom: 10dvh;
+    padding: 4dvh;
+    font-size: 8dvh;
     opacity: 0.8;
   }
 }
@@ -193,16 +193,16 @@ h1 {
     outline: solid 0px red !important;
   }
   h1 {
-    margin: clamp(0.5rem, 0.143rem + 1.786vw, 3rem);
+    margin: clamp(0.5rem, 0.143rem + 1.786dvw, 3rem);
     color: #eecc77;
-    font-size: clamp(1.5rem, 0.429rem + 5.357vw, 9rem);
+    font-size: clamp(1.5rem, 0.429rem + 5.357dvw, 9rem);
   }
   #game-container {
     width: 100dvw;
   }
   #click-to-start {
-    font-size: clamp(2rem, -0.393rem + 11.964vw, 18.75rem);
-    text-shadow: 0px 0px clamp(0.125rem, 0rem + 0.625vw, 1rem) white;
+    font-size: clamp(2rem, -0.393rem + 11.964dvw, 18.75rem);
+    text-shadow: 0px 0px clamp(0.125rem, 0rem + 0.625dvw, 1rem) white;
   }
   #game {
     width: 74%;
@@ -214,17 +214,17 @@ h1 {
   }
   #game-over p {
     width: 50%;
-    margin-top: clamp(6.25rem, 0rem + 31.25vw, 50rem);
+    margin-top: clamp(6.25rem, 0rem + 31.25dvw, 50rem);
     margin-bottom: 0;
-    padding: 5vw;
-    border-width: clamp(0.031rem, -0.018rem + 0.246vw, 0.375rem);
-    font-size: 12vw;
-    text-shadow: 0px 0px clamp(0.125rem, 0rem + 0.625vw, 1rem) rgb(39, 88, 75);
+    padding: 5dvw;
+    border-width: clamp(0.031rem, -0.018rem + 0.246dvw, 0.375rem);
+    font-size: 12dvw;
+    text-shadow: 0px 0px clamp(0.125rem, 0rem + 0.625dvw, 1rem) rgb(39, 88, 75);
   }
   #restart {
     width: 50%;
-    margin-top: clamp(5rem, 0rem + 25vw, 40rem);
-    font-size: 12vw;
+    margin-top: clamp(5rem, 0rem + 25dvw, 40rem);
+    font-size: 12dvw;
     opacity: 0.8;
   }
 }

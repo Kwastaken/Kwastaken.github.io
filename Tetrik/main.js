@@ -104,7 +104,7 @@ const currentPiece = {
     this._x += this._x == this.minX && x < 0 ? 0 : this._x == this.maxX && x > 0 ? 0 : x;
   },
   set y(y) {
-    this._y += this._y == 0 && y < 0 ? 0 : this._y == this.maxY && y > 0 ? 0 : y;
+    this._y += this._y == 0 && y < 0 ? 0 : this._y == this.maxY + 1 && y > 0 ? 0 : y;
   },
   get x() {
     return this._x;
@@ -185,7 +185,7 @@ const currentPiece = {
       case "down":
         for (let j = 0; j < this.width; j++) {
           const i = layer.currentPiece.matrix.findLastIndex((e) => e[j] == 1);
-          if (layer[layer.currentPiece.y + i + 1]?.[layer.currentPiece.x + j] == 1) {
+          if (layer[layer.currentPiece.y + i + 1]?.[layer.currentPiece.x + j] == 1 || this.maxY + 1 <= this.y) {
             this._y = layer.currentPiece.y;
             isNewPiece = true;
             return false;
@@ -193,7 +193,7 @@ const currentPiece = {
         }
         break;
     }
-    if (this.maxY <= this.y) isNewPiece = true;
+    //if (this.maxY + 1 <= this.y) isNewPiece = true;
     return true;
   },
   sendToLayer() {
