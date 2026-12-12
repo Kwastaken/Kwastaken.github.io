@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="script" href="canvas.js" />
+    <link rel="icon" href="/icon.png" />
+    <title>Tetrik</title>
+  </head>
+  <body>
+    <div id="game-over" class="invisible">
+      <p></p>
+      <button id="restart">&#x21BB;</button>
+      <div id="whiteout"></div>
+    </div>
+    <h1>Tetrik</h1>
+    <div id="game-container">
+      <p id="click-to-start">Click to Start</p>
+      <canvas id="game" class="container"></canvas>
+      <canvas id="score" class="container"></canvas>
+    </div>
+    <script src="main.js" type="module"></script>
+  </body>
+</html>
