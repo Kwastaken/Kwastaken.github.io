@@ -4,7 +4,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 100dvh;
+  min-height: 100ddvh;
   margin: 0;
   background-color: rgb(15, 15, 15);
   color: white;
@@ -135,44 +135,44 @@ body {
     letter-spacing: 5%;
   }
   h1 {
-    font-size: 4.44vh;
+    font-size: 4.44dvh;
   }
   #game-container {
-    border: 0.37vh solid rgb(48, 48, 48);
+    border: 0.37dvh solid rgb(48, 48, 48);
   }
   #game-over p {
-    font-size: 5.926vh;
-    text-shadow: 0 0 5.926vh rgb(0, 0, 0);
+    font-size: 5.926dvh;
+    text-shadow: 0 0 5.926dvh rgb(0, 0, 0);
   }
   #restart {
-    font-size: 5.926vh;
+    font-size: 5.926dvh;
   }
   #kxrdle-container {
-    width: 41.481vh;
-    padding: 0.37vh;
-    gap: 0.37vh;
+    width: 41.481dvh;
+    padding: 0.37dvh;
+    gap: 0.37dvh;
   }
   .letters {
-    border: 0.185vh solid white;
-    font-size: 5.926vh;
+    border: 0.185dvh solid white;
+    font-size: 5.926dvh;
   }
   #keyboard {
-    width: 53.33vh;
-    margin-top: 8.889vh;
-    gap: 0.74vh;
+    width: 53.33dvh;
+    margin-top: 8.889dvh;
+    gap: 0.74dvh;
   }
   #keyboard .rows {
-    gap: 0.74vh;
+    gap: 0.74dvh;
   }
   #enter {
-    font-size: 1.667vh;
+    font-size: 1.667dvh;
   }
   #BS {
-    font-size: 2.59vh;
+    font-size: 2.59dvh;
   }
   .keys {
-    border-radius: 0.37vh;
-    font-size: 2.962vh;
+    border-radius: 0.37dvh;
+    font-size: 2.962dvh;
   }
 }
 @media (aspect-ratio<0.6) {
