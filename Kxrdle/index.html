@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kxrdle</title>
+  </head>
+  <body>
+    <h1>Kxrdle</h1>
+    <div id="game-container">
+      <div id="game-over" class="invisible">
+        <p>binge</p>
+        <button id="restart">&#x21BB;</button>
+        <div id="whiteout"></div>
+      </div>
+      <div id="kxrdle-container"></div>
+    </div>
+    <div id="keyboard" data-noclick="1">
+      <div id="row0" class="rows" data-noclick="1"></div>
+      <div id="row1" class="rows" data-noclick="1"></div>
+      <div id="row2" class="rows" data-noclick="1"></div>
+    </div>
+    <script>
+      //version 1.0
+      let isGameOver = false;
+      const keyboard = document.querySelector("#keyboard");
+      const kxrdle = {
+        id: document.querySelector("#kxrdle-container"),
+        row: 0,
+        col: 0,
+        guess: [],
+        currentWord: "",
+        input(key) {
+          if (isGameOver) return;
+          if (key == "BS") {
+            this.col -= this.col > 0 ? 1 : 0;
+            this.guess.pop();
+            this.id.querySelector(`#r${this.row}c${this.col}`).innerText = "";
+          } else if (key == "enter") {
+            if (this.col < 5) {
+              this.redFlash();
+            } else {
+              wordSet.has(this.guess.join("")) ? this.game() : this.redFlash();
+            }
+          } else if (key == " " || this.col > 4) {
+            return;
+          } else {
+            this.id.querySelector(`#r${this.row}c${this.col}`).innerText = key;
+            this.guess.push(key);
+            this.col++;
+          }
+        },
+        redFlash() {
+          for (let i = 0; i < 5; i++) {
+            this.id.querySelector(`#r${this.row}c${i}`).classList.add("red-flash");
+            this.id.querySelector(`#r${this.row}c${i}`).addEventListener(
+              "animationend",
+              (e) => {
+                e.target.classList.remove("red-flash");
+              },
+              { once: true },
+            );
+          }
+        },
+        newGame() {
+          this.currentWord = [...wordArr[Math.floor(Math.random() * wordArr.length)]];
+          console.log(this.currentWord.join(""));
+          this.row = 0;
+          this.col = 0;
+          for (let i = 0; i < 30; i++) {
+            const target = document.getElementById(`r${Math.floor(i / 5)}c${i % 5}`);
+            target.classList.remove("green");
+            target.classList.remove("yellow");
+            target.classList.remove("grey");
+            target.innerHTML = "";
+          }
+          for (let i = 0; i < 3; i++) {
+            keys[i].forEach((e) => {
+              const target = document.getElementById(e == "\u232b" ? "BS" : e);
+              target.classList.remove("green");
+              target.classList.remove("yellow");
+              target.classList.remove("grey");
+            });
+          }
+          isGameOver = false;
+        },
+        game() {
+          let tempG = this.guess;
+          let tempAns = [...this.currentWord];
+          let numOfGreen = 0;
+          for (let i = 0; i < 5; i++) {
+            if (tempG[i] == tempAns[i]) {
+              this.id.querySelector(`#r${this.row}c${i}`).classList.add("green");
+              keyboard.querySelector(`#${tempG[i]}`).classList.add("green");
+              tempG[i] = "";
+              tempAns[i] = "";
+              numOfGreen++;
+            }
+          }
+          for (let i = 0; i < 5; i++) {
+            if (tempG[i] == "") continue;
+            if (tempAns.includes(tempG[i])) {
+              this.id.querySelector(`#r${this.row}c${i}`).classList.add("yellow");
+              keyboard.querySelector(`#${tempG[i]}`).classList.add("yellow");
+              tempAns[tempAns.indexOf(tempG[i])] = "";
+              tempG[i] = "";
+            } else {
+              this.id.querySelector(`#r${this.row}c${i}`).classList.add("grey");
+              keyboard.querySelector(`#${tempG[i]}`).classList.add("grey");
+            }
+          } //*/
+          this.row++;
+          this.col = 0;
+          this.guess = [];
+          if (this.row > 5 || numOfGreen == 5) {
+            this.gameOver();
+          }
+        },
+        gameOver() {
+          isGameOver = true;
+          document.getElementById("game-over").classList.remove("invisible");
+          document.querySelector("#game-over p").innerText = this.currentWord.join("");
+        },
+      };
+
+      const keys = [
+        ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+        [" ", "a", "s", "d", "f", "g", "h", "j", "k", "l", " "],
+        ["enter", "z", "x", "c", "v", "b", "n", "m", "\u232b"],
+      ];
+
+      keyboard.addEventListener("click", (e) => {
+        if (e.target.dataset.noclick) return;
+        kxrdle.input(e.target.id);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (isGameOver && e.key == "Enter") {
+          kxrdle.newGame();
+          document.getElementById("game-over").classList.add("invisible");
+        } else if (/^[a-zA-Z]$/.test(e.key) || e.key == "Backspace" || e.key == "Delete" || e.key == "Enter") {
+          kxrdle.input(e.key == "Backspace" || e.key == "Delete" ? "BS" : e.key.toLowerCase());
+        }
+      });
+      document.querySelector("#restart").addEventListener("click", () => {
+        kxrdle.newGame();
+        document.getElementById("game-over").classList.add("invisible");
+      });
+      (() => {
+        for (let i = 0; i < 3; i++) {
+          const target = keyboard.querySelector(`#row${i}`);
+          keys[i].forEach((e) => {
+            let div = document.createElement("div");
+            div.innerHTML = e;
+            div.id = e == "\u232b" ? "BS" : e;
+            div.classList = e == " " ? "space" : "keys";
+            target.append(div);
+          });
+        }
+        for (let i = 0; i < 30; i++) {
+          let div = document.createElement("div");
+          div.classList = "letters";
+          div.id = `r${Math.floor(i / 5)}c${i % 5}`;
+          kxrdle.id.append(div);
+        }
+      })();
+
+      (async () => {
+        const res = await fetch("./valid-kxrdle-words.json");
+        const data = await res.json();
+        Object.defineProperty(window, "wordSet", {
+          value: new Set(data),
+          configurable: false,
+          writable: false,
+        });
+        Object.defineProperty(window, "wordArr", {
+          value: data,
+          configurable: false,
+          writable: false,
+        });
+        kxrdle.newGame();
+      })();
+    </script>
+  </body>
+</html>
